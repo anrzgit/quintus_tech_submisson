@@ -39,9 +39,9 @@ class _SignupPageState extends State<SignupPage> {
         child: BlocConsumer<AuthBloc, AuthState>(
           listener: (context, state) {
             if (state is AuthFailure) {
-              showSnackBar(context, state.message);
+              showSnackBar(context, state.error);
             } else if (state is AuthSuccess) {
-              pushCupertino(context, BlogPageScreen());
+              pushAndRemoveUntilCupertino(context, BlogPageScreen());
             }
           },
           builder: (context, state) {
@@ -76,13 +76,13 @@ class _SignupPageState extends State<SignupPage> {
                     text: "Sign Up",
                     onPressed: () {
                       if (_formkey.currentState?.validate() ?? false) {
-                        // context.read<AuthBloc>().add(
-                        //   AuthSignUpEvent(
-                        //     name: _nameController.text.trim(),
-                        //     email: _emailController.text.trim(),
-                        //     password: _passwordController.text.trim(),
-                        //   ),
-                        // );
+                        context.read<AuthBloc>().add(
+                          AuthSignUpEvent(
+                            name: _nameController.text,
+                            email: _emailController.text,
+                            password: _passwordController.text,
+                          ),
+                        );
                       }
                     },
                   ),

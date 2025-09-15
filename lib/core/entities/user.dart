@@ -6,7 +6,7 @@ class User {
 
   User({
     required this.id,
-    this.name,
+    required this.name,
     required this.email,
     required this.password,
   });

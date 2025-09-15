@@ -39,8 +39,8 @@ class _LogInPageState extends State<LogInPage> {
         child: BlocConsumer<AuthBloc, AuthState>(
           listener: (context, state) {
             if (state is AuthFailure) {
-              print('AuthFailure in Login Page: ${state.message}');
-              showSnackBar(context, state.message);
+              print('AuthFailure in Login Page: ${state.error}');
+              showSnackBar(context, state.error);
             } else if (state is AuthSuccess) {
               pushCupertino(context, BlogPageScreen());
             }
@@ -76,13 +76,12 @@ class _LogInPageState extends State<LogInPage> {
                     text: "Sign In",
                     onPressed: () {
                       if (_formkey.currentState?.validate() ?? false) {
-                        // Trigger the login event in the AuthBloc
-                        // context.read<AuthBloc>().add(
-                        //   AuthLogInEvent(
-                        //     email: _emailController.text,
-                        //     password: _passwordController.text,
-                        //   ),
-                        // );
+                        context.read<AuthBloc>().add(
+                          AuthSignInEvent(
+                            email: _emailController.text,
+                            password: _passwordController.text,
+                          ),
+                        );
                       }
                     },
                   ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
+import 'package:quintus_tech_assignment/core/common/widgets/loader.dart';
 import 'package:quintus_tech_assignment/core/theme/theme.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:quintus_tech_assignment/core/utils/push_page.dart';
@@ -13,7 +14,8 @@ import 'package:quintus_tech_assignment/features/blog/view/blog_page.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
-  await Hive.openBox('auth_box');
+  await Hive.openBox('users_box');
+  await Hive.openBox('session_box');
   runApp(
     MultiBlocProvider(
       providers: [
@@ -28,30 +30,30 @@ Future<void> main() async {
   );
 }
 
-class MyApp extends StatefulWidget {
+class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  @override
-  State<MyApp> createState() => _MyAppState();
-}
-
-class _MyAppState extends State<MyApp> {
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Blog App',
+      title: 'Quintus Tech Assignment',
       theme: AppTheme.darkThemeMode,
-      home: BlocListener<AuthBloc, AuthState>(
+      home: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state is AuthFailure) {
-            showSnackBar(context, state.message);
-          } else if (state is AuthSuccess) {
-            pushCupertino(context, BlogPageScreen());
+            showSnackBar(context, state.error);
           }
         },
-        child: LogInPage(),
+        builder: (context, state) {
+          if (state is AuthSuccess) {
+            return const BlogPageScreen();
+          }
+          if (state is AuthUnauthenticated || state is AuthFailure) {
+            return const LogInPage();
+          }
+          return const Scaffold(body: Center(child: Loader()));
+        },
       ),
     );
   }

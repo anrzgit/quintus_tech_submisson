@@ -7,3 +7,11 @@ Future<T?> pushCupertino<T>(BuildContext context, Widget page) {
     context,
   ).push(CupertinoPageRoute(builder: (context) => page));
 }
+
+void pushAndRemoveUntilCupertino(BuildContext context, Widget page) {
+  Navigator.of(context).pushAndRemoveUntil(
+    CupertinoPageRoute(builder: (context) => page),
+    (route) =>
+        false, // This predicate always returns false, removing all previous routes.
+  );
+}

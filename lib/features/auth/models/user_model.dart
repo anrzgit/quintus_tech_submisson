@@ -3,7 +3,7 @@ import 'package:quintus_tech_assignment/core/entities/user.dart';
 class UserModel extends User {
   UserModel({
     required super.id,
-    super.name,
+    required super.name,
     required super.email,
     required super.password,
   });
