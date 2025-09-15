@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quintus_tech_assignment/core/common/widgets/loader.dart';
+import 'package:quintus_tech_assignment/core/theme/app_pallete.dart';
+import 'package:quintus_tech_assignment/core/utils/push_page.dart';
+import 'package:quintus_tech_assignment/core/utils/show_snackbar.dart';
 import 'package:quintus_tech_assignment/features/auth/bloc/auth_bloc.dart';
+import 'package:quintus_tech_assignment/features/blog/bloc/blog_bloc.dart';
+import 'package:quintus_tech_assignment/features/blog/view/add_new_blog_page.dart';
+import 'package:quintus_tech_assignment/features/blog/view/widgets/blog_card.dart';
 
 class BlogPageScreen extends StatefulWidget {
   const BlogPageScreen({super.key});
@@ -10,22 +17,55 @@ class BlogPageScreen extends StatefulWidget {
 }
 
 class _BlogPageScreenState extends State<BlogPageScreen> {
+  Color gradientColor(int index) {
+    switch (index) {
+      case 1:
+        return AppPallete.gradient1;
+
+      case 2:
+        return AppPallete.gradient2;
+
+      default:
+        return AppPallete.gradient3;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Blog Page'),
+        title: const Text('Blog Page'),
         actions: [
-          TextButton.icon(
+          IconButton(
+            icon: const Icon(Icons.add),
             onPressed: () {
-              context.read<AuthBloc>().add(AuthSignOutEvent());
+              pushCupertino(context, AddNewBlogPage());
             },
-            icon: const Icon(Icons.logout, color: Colors.white),
-            label: const Text('Logout', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
-      body: Center(child: Text('Welcome to the Blog Page!')),
+      body: BlocConsumer<BlogBloc, BlogState>(
+        listener: (context, state) {
+          if (state is BlogFailure) {
+            showSnackBar(context, 'unable to fetch blogs');
+          }
+        },
+        builder: (context, state) {
+          if (state is BlogLoading) {
+            return const Loader();
+          }
+          if (state is BlogDisplaySuccess) {
+            return ListView.builder(
+              itemCount: state.blogs.length,
+              itemBuilder: (context, index) {
+                final blog = state.blogs[index];
+                return BlogCard(blog: blog, color: gradientColor(index));
+              },
+            );
+          }
+          return SizedBox();
+        },
+      ),
     );
   }
 }

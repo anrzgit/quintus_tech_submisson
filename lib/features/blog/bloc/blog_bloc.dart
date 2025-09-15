@@ -1,0 +1,48 @@
+import 'dart:io';
+
+import 'package:bloc/bloc.dart';
+import 'package:quintus_tech_assignment/core/entities/blog.dart';
+import 'package:quintus_tech_assignment/features/blog/repo/blog_repo.dart';
+
+part 'blog_event.dart';
+part 'blog_state.dart';
+
+class BlogBloc extends Bloc<BlogEvent, BlogState> {
+  final BlogRepo _blogRepo;
+  BlogBloc() : _blogRepo = BlogRepo(), super(BlogInitial()) {
+    on<BlogUploadEvent>(_uploadBlogRequested);
+    on<FetchAllBlogsEvent>(_fetchAllBlogs);
+  }
+
+  void _uploadBlogRequested(
+    BlogUploadEvent event,
+    Emitter<BlogState> emit,
+  ) async {
+    emit(BlogLoading());
+    try {
+      final blog = await _blogRepo.uploadBlog(
+        title: event.title,
+        content: event.content,
+        posterId: event.posterId,
+        topics: event.topics,
+      );
+      if (blog != null) {
+        emit(BlogUploadSuccess());
+      } else {
+        emit(BlogFailure(error: 'Blog upload failed unexpectedly.'));
+      }
+    } catch (e) {
+      emit(BlogFailure(error: e.toString()));
+    }
+  }
+
+  void _fetchAllBlogs(FetchAllBlogsEvent event, Emitter<BlogState> emit) {
+    emit(BlogLoading());
+    try {
+      final blogs = _blogRepo.fetchAllBlogsUpdatedAtDescending();
+      emit(BlogDisplaySuccess(blogs: blogs));
+    } catch (e) {
+      emit(BlogFailure(error: e.toString()));
+    }
+  }
+}
