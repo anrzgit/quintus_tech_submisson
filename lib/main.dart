@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:hive/hive.dart';
 import 'package:quintus_tech_assignment/core/common/widgets/loader.dart';
 import 'package:quintus_tech_assignment/core/theme/theme.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:quintus_tech_assignment/core/utils/push_page.dart';
 import 'package:quintus_tech_assignment/core/utils/show_snackbar.dart';
 import 'package:quintus_tech_assignment/features/auth/bloc/auth_bloc.dart';
 import 'package:quintus_tech_assignment/features/auth/repo/auth_repo.dart';
 import 'package:quintus_tech_assignment/features/auth/view/pages/login_page.dart';
-import 'package:quintus_tech_assignment/features/blog/view/blog_page.dart';
+import 'package:quintus_tech_assignment/features/blog/bloc/blog_bloc.dart';
+import 'package:quintus_tech_assignment/features/blog/repo/blog_repo.dart';
+import 'package:quintus_tech_assignment/features/blog/view/blog_page_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await Hive.openBox('users_box');
   await Hive.openBox('session_box');
+  await Hive.openBox('blog_box');
   runApp(
     MultiBlocProvider(
       providers: [
@@ -24,6 +25,7 @@ Future<void> main() async {
               AuthBloc(authRepository: AuthRepository())
                 ..add(AuthStatusChecked()),
         ),
+        BlocProvider(create: (context) => BlogBloc(blogRepo: BlogRepo())),
       ],
       child: MyApp(),
     ),

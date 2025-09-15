@@ -7,8 +7,9 @@ import 'package:quintus_tech_assignment/core/theme/app_pallete.dart';
 import 'package:quintus_tech_assignment/core/utils/pick_image.dart';
 import 'package:quintus_tech_assignment/core/utils/push_page.dart';
 import 'package:quintus_tech_assignment/core/utils/show_snackbar.dart';
+import 'package:quintus_tech_assignment/features/auth/bloc/auth_bloc.dart';
 import 'package:quintus_tech_assignment/features/blog/bloc/blog_bloc.dart';
-import 'package:quintus_tech_assignment/features/blog/view/blog_page.dart';
+import 'package:quintus_tech_assignment/features/blog/view/blog_page_screen.dart';
 import 'package:quintus_tech_assignment/features/blog/view/widgets/blog_editer.dart';
 
 class AddNewBlogPage extends StatefulWidget {
@@ -26,31 +27,22 @@ class _AddNewBlogPageState extends State<AddNewBlogPage> {
   final formkey = GlobalKey<FormState>();
 
   List<String> selectedTopics = [];
-  File? image;
-
-  void selectImage() async {
-    final pickedImage = await pickImage();
-    if (pickedImage != null) {
-      image = pickedImage;
-      setState(() {});
-    } else {}
-  }
 
   void uploadBlog() {
-    if (formkey.currentState!.validate() &&
-        selectedTopics.isNotEmpty &&
-        image != null) {
-      final posterId =
-          (context.read<AppUserCubit>().state as AppUserLoggedIn).user.id;
-      context.read<BlogBloc>().add(
-        BlogUploadEvent(
-          image: image!,
-          title: titleController.text,
-          content: contentController.text,
-          posterId: posterId,
-          topics: selectedTopics,
-        ),
-      );
+    if (formkey.currentState!.validate() && selectedTopics.isNotEmpty) {
+      final authState = context.read<AuthBloc>().state;
+
+      if (authState is AuthSuccess) {
+        final posterId = authState.user.id;
+        context.read<BlogBloc>().add(
+          BlogUploadEvent(
+            title: titleController.text,
+            content: contentController.text,
+            posterId: posterId,
+            topics: selectedTopics,
+          ),
+        );
+      }
     } else {
       showSnackBar(context, "Fill all the required fields");
     }
@@ -90,45 +82,7 @@ class _AddNewBlogPageState extends State<AddNewBlogPage> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Stack(
-                      alignment: AlignmentDirectional.center,
-                      children: [
-                        if (image != null)
-                          Container(
-                            padding: EdgeInsets.all(4),
-                            height: 240,
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(4),
-                              child: Image.file(image!),
-                            ),
-                          ),
-                        GestureDetector(
-                          onTap: selectImage,
-                          child: DottedBorder(
-                            options: RoundedRectDottedBorderOptions(
-                              radius: Radius.circular(10),
-                              dashPattern: [10, 4],
-                              color: AppPallete.borderColor,
-                              strokeCap: StrokeCap.round,
-                            ),
-                            child: SizedBox(
-                              height: 240,
-                              width: double.infinity,
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(Icons.folder_open),
-                                  SizedBox(height: 10),
-                                  Text("Choose Image"),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
                     const SizedBox(height: 20),
-
                     SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(

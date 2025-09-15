@@ -9,7 +9,9 @@ part 'blog_state.dart';
 
 class BlogBloc extends Bloc<BlogEvent, BlogState> {
   final BlogRepo _blogRepo;
-  BlogBloc() : _blogRepo = BlogRepo(), super(BlogInitial()) {
+  BlogBloc({required BlogRepo blogRepo})
+    : _blogRepo = blogRepo,
+      super(BlogInitial()) {
     on<BlogUploadEvent>(_uploadBlogRequested);
     on<FetchAllBlogsEvent>(_fetchAllBlogs);
   }

@@ -4,10 +4,10 @@ import 'package:quintus_tech_assignment/core/common/widgets/loader.dart';
 import 'package:quintus_tech_assignment/core/theme/app_pallete.dart';
 import 'package:quintus_tech_assignment/core/utils/push_page.dart';
 import 'package:quintus_tech_assignment/core/utils/show_snackbar.dart';
-import 'package:quintus_tech_assignment/features/auth/bloc/auth_bloc.dart';
 import 'package:quintus_tech_assignment/features/blog/bloc/blog_bloc.dart';
 import 'package:quintus_tech_assignment/features/blog/view/add_new_blog_page.dart';
 import 'package:quintus_tech_assignment/features/blog/view/widgets/blog_card.dart';
+import 'package:quintus_tech_assignment/features/blog/view/widgets/blog_drawer.dart';
 
 class BlogPageScreen extends StatefulWidget {
   const BlogPageScreen({super.key});
@@ -17,6 +17,12 @@ class BlogPageScreen extends StatefulWidget {
 }
 
 class _BlogPageScreenState extends State<BlogPageScreen> {
+  @override
+  void initState() {
+    context.read<BlogBloc>().add(FetchAllBlogsEvent());
+    super.initState();
+  }
+
   Color gradientColor(int index) {
     switch (index) {
       case 1:
@@ -35,6 +41,7 @@ class _BlogPageScreenState extends State<BlogPageScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Blog Page'),
+
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
@@ -44,6 +51,7 @@ class _BlogPageScreenState extends State<BlogPageScreen> {
           ),
         ],
       ),
+      drawer: BlogDrawer(),
       body: BlocConsumer<BlogBloc, BlogState>(
         listener: (context, state) {
           if (state is BlogFailure) {

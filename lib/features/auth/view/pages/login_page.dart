@@ -8,7 +8,7 @@ import 'package:quintus_tech_assignment/features/auth/bloc/auth_bloc.dart';
 import 'package:quintus_tech_assignment/features/auth/view/pages/signup_page.dart';
 import 'package:quintus_tech_assignment/features/auth/view/widgets/auth_field.dart';
 import 'package:quintus_tech_assignment/features/auth/view/widgets/auth_gradient_button.dart';
-import 'package:quintus_tech_assignment/features/blog/view/blog_page.dart';
+import 'package:quintus_tech_assignment/features/blog/view/blog_page_screen.dart';
 
 class LogInPage extends StatefulWidget {
   const LogInPage({super.key});
