@@ -4,6 +4,7 @@ import 'package:quintus_tech_assignment/core/common/constants.dart';
 import 'package:quintus_tech_assignment/core/common/widgets/loader.dart';
 import 'package:quintus_tech_assignment/core/theme/theme.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:quintus_tech_assignment/core/utils/push_page.dart';
 import 'package:quintus_tech_assignment/core/utils/show_snackbar.dart';
 import 'package:quintus_tech_assignment/features/auth/bloc/auth_bloc.dart';
 import 'package:quintus_tech_assignment/features/auth/repo/auth_repo.dart';
@@ -55,6 +56,7 @@ class MyApp extends StatelessWidget {
           if (state is AuthUnauthenticated || state is AuthFailure) {
             return const LogInPage();
           }
+          // This covers AuthInitial and AuthLoading states.
           return const Scaffold(body: Center(child: Loader()));
         },
       ),

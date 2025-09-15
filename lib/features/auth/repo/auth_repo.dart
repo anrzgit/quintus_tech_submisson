@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:quintus_tech_assignment/core/common/constants.dart';
 import 'package:quintus_tech_assignment/features/auth/models/user_model.dart';
@@ -51,6 +52,7 @@ class AuthRepository {
   }
 
   Future<void> signOut() async {
+    await Future.delayed(const Duration(seconds: 1));
     await _sessionBox.delete(_currentUserKey);
   }
 

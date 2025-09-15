@@ -4,6 +4,7 @@ import 'package:quintus_tech_assignment/core/common/widgets/loader.dart';
 import 'package:quintus_tech_assignment/core/theme/app_pallete.dart';
 import 'package:quintus_tech_assignment/core/utils/push_page.dart';
 import 'package:quintus_tech_assignment/core/utils/show_snackbar.dart';
+import 'package:quintus_tech_assignment/features/auth/bloc/auth_bloc.dart';
 import 'package:quintus_tech_assignment/features/blog/bloc/blog_bloc.dart';
 import 'package:quintus_tech_assignment/features/blog/view/add_new_blog_page.dart';
 import 'package:quintus_tech_assignment/features/blog/view/widgets/blog_card.dart';
@@ -38,20 +39,17 @@ class _BlogPageScreenState extends State<BlogPageScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final authState = context.read<AuthBloc>().state;
+    final user = authState is AuthSuccess ? authState.user : null;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Blog Page'),
-
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.add),
-            onPressed: () {
-              pushCupertino(context, AddNewBlogPage());
-            },
-          ),
-        ],
-      ),
+      appBar: AppBar(title: const Text('Blog Page'), actions: []),
       drawer: BlogDrawer(),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          pushCupertino(context, AddNewBlogPage());
+        },
+        child: const Icon(Icons.add),
+      ),
       body: BlocConsumer<BlogBloc, BlogState>(
         listener: (context, state) {
           if (state is BlogFailure) {
@@ -71,7 +69,13 @@ class _BlogPageScreenState extends State<BlogPageScreen> {
               },
             );
           }
-          return SizedBox();
+
+          return Center(
+            child: Text(
+              'hello ${user?.name ?? 'User Not Found'}',
+              style: TextStyle(color: Colors.red[400]),
+            ),
+          );
         },
       ),
     );

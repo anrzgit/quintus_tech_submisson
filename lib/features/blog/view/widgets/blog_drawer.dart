@@ -2,22 +2,31 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quintus_tech_assignment/core/common/constants.dart';
 import 'package:quintus_tech_assignment/core/theme/app_pallete.dart';
+import 'package:quintus_tech_assignment/core/utils/push_page.dart';
 import 'package:quintus_tech_assignment/features/auth/bloc/auth_bloc.dart';
+import 'package:quintus_tech_assignment/features/auth/view/pages/login_page.dart';
 import 'package:quintus_tech_assignment/features/blog/bloc/blog_bloc.dart';
 
-class BlogDrawer extends StatelessWidget {
+class BlogDrawer extends StatefulWidget {
   const BlogDrawer({super.key});
 
   @override
+  State<BlogDrawer> createState() => _BlogDrawerState();
+}
+
+class _BlogDrawerState extends State<BlogDrawer> {
+  @override
   Widget build(BuildContext context) {
+    final authState = context.read<AuthBloc>().state;
+    final user = authState is AuthSuccess ? authState.user : null;
     return Drawer(
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          const DrawerHeader(
+          DrawerHeader(
             decoration: BoxDecoration(color: AppPallete.gradient1),
             child: Text(
-              Constants.appName,
+              'Hello ${user?.name ?? 'User Not Found'}',
               style: TextStyle(color: Colors.white, fontSize: 24),
             ),
           ),
@@ -33,7 +42,7 @@ class BlogDrawer extends StatelessWidget {
             title: const Text('Logout'),
             onTap: () {
               context.read<AuthBloc>().add(AuthSignOutEvent());
-              Navigator.pop(context);
+              pushAndRemoveUntilCupertino(context, const LogInPage());
             },
           ),
           ListTile(
