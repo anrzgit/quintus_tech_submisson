@@ -27,3 +27,5 @@ class AuthSignInEvent extends AuthEvent {
 class AuthSignOutEvent extends AuthEvent {}
 
 class AuthStatusChecked extends AuthEvent {}
+
+class DeleteAllUsersEvent extends AuthEvent {}

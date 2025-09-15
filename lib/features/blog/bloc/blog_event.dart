@@ -7,13 +7,17 @@ final class BlogUploadEvent extends BlogEvent {
   final String content;
   final String posterId;
   final List<String> topics;
+  final String posterName;
 
   BlogUploadEvent({
     required this.title,
     required this.content,
     required this.posterId,
     required this.topics,
+    required this.posterName,
   });
 }
 
 final class FetchAllBlogsEvent extends BlogEvent {}
+
+final class DeleteAllBlogsEvent extends BlogEvent {}

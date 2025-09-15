@@ -1,10 +1,11 @@
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:quintus_tech_assignment/core/common/constants.dart';
 import 'package:quintus_tech_assignment/features/auth/models/user_model.dart';
 import 'package:uuid/uuid.dart';
 
 class AuthRepository {
-  final Box _usersBox = Hive.box('users_box');
-  final Box _sessionBox = Hive.box('session_box');
+  final Box _usersBox = Hive.box(Constants.usersBox);
+  final Box _sessionBox = Hive.box(Constants.sessionBox);
   static const String _currentUserKey = 'current_user_email';
 
   Future<void> signUp({
@@ -62,5 +63,10 @@ class AuthRepository {
     }
 
     return null;
+  }
+
+  Future<void> deleteAllUsers() async {
+    await _usersBox.clear();
+    await _sessionBox.clear();
   }
 }

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:bloc/bloc.dart';
 import 'package:quintus_tech_assignment/core/entities/blog.dart';
+import 'package:quintus_tech_assignment/core/error/failures.dart';
 import 'package:quintus_tech_assignment/features/blog/repo/blog_repo.dart';
 
 part 'blog_event.dart';
@@ -14,6 +15,7 @@ class BlogBloc extends Bloc<BlogEvent, BlogState> {
       super(BlogInitial()) {
     on<BlogUploadEvent>(_uploadBlogRequested);
     on<FetchAllBlogsEvent>(_fetchAllBlogs);
+    on<DeleteAllBlogsEvent>(_deleteAllBlogs);
   }
 
   void _uploadBlogRequested(
@@ -27,6 +29,7 @@ class BlogBloc extends Bloc<BlogEvent, BlogState> {
         content: event.content,
         posterId: event.posterId,
         topics: event.topics,
+        posterName: event.posterName,
       );
       if (blog != null) {
         emit(BlogUploadSuccess());
@@ -43,6 +46,16 @@ class BlogBloc extends Bloc<BlogEvent, BlogState> {
     try {
       final blogs = _blogRepo.fetchAllBlogsUpdatedAtDescending();
       emit(BlogDisplaySuccess(blogs: blogs));
+    } catch (e) {
+      emit(BlogFailure(error: e.toString()));
+    }
+  }
+
+  void _deleteAllBlogs(DeleteAllBlogsEvent event, Emitter<BlogState> emit) {
+    emit(BlogLoading());
+    try {
+      _blogRepo.deleteAllBlogs();
+      emit(BlogInitial());
     } catch (e) {
       emit(BlogFailure(error: e.toString()));
     }

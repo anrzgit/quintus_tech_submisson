@@ -87,4 +87,17 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       emit(AuthFailure(error: e.toString()));
     }
   }
+
+  void addDeleteAllUsersEvent(
+    DeleteAllUsersEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(AuthLoading());
+    try {
+      await _authRepository.deleteAllUsers();
+      emit(AuthUnauthenticated());
+    } catch (e) {
+      emit(AuthFailure(error: e.toString()));
+    }
+  }
 }

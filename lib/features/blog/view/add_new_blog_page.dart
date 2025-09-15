@@ -34,12 +34,16 @@ class _AddNewBlogPageState extends State<AddNewBlogPage> {
 
       if (authState is AuthSuccess) {
         final posterId = authState.user.id;
+        final posterName = authState.user.name;
+
+        print('user ${authState.user}');
         context.read<BlogBloc>().add(
           BlogUploadEvent(
             title: titleController.text,
             content: contentController.text,
             posterId: posterId,
             topics: selectedTopics,
+            posterName: posterName ?? 'Unknown',
           ),
         );
       }

@@ -8,7 +8,7 @@ class BlogModel extends Blog {
     required super.content,
     required super.topics,
     required super.updatedAt,
-    super.posterName,
+    required super.posterName,
   });
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
@@ -18,6 +18,7 @@ class BlogModel extends Blog {
       'content': content,
       'topics': topics,
       'updated_at': updatedAt.toIso8601String(),
+      'poster_name': posterName,
     };
   }
 
@@ -29,6 +30,7 @@ class BlogModel extends Blog {
       content: map['content'] as String,
       topics: List<String>.from(map['topics'] ?? []),
       updatedAt: DateTime.parse(map['updated_at'] ?? DateTime.now()),
+      posterName: map['poster_name'] as String? ?? 'Unknown',
     );
   }
 
@@ -50,5 +52,10 @@ class BlogModel extends Blog {
       updatedAt: updatedAt ?? this.updatedAt,
       posterName: posterName ?? this.posterName,
     );
+  }
+
+  @override
+  String toString() {
+    return 'BlogModel(id: $id, title: $title, posterId: $posterId, content: $content, topics: $topics, updatedAt: $updatedAt, posterName: $posterName)';
   }
 }

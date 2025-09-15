@@ -1,20 +1,20 @@
-import 'dart:io';
-
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:quintus_tech_assignment/core/common/constants.dart';
 import 'package:quintus_tech_assignment/core/entities/blog.dart';
 import 'package:quintus_tech_assignment/features/blog/model/blog_model.dart';
 import 'package:uuid/uuid.dart';
 
 class BlogRepo {
-  final Box _blogBox = Hive.box('blog_box');
+  final Box _blogBox = Hive.box(Constants.blogBox);
 
   Future<Blog?> uploadBlog({
     required String title,
     required String content,
     required String posterId,
     required List<String> topics,
+    required String posterName,
   }) async {
-    await Future.delayed(const Duration(seconds: 1)); // Simulate network delay
+    await Future.delayed(const Duration(seconds: 1));
 
     final blogId = Uuid().v4();
     final blog = BlogModel(
@@ -24,7 +24,10 @@ class BlogRepo {
       content: content,
       topics: topics,
       updatedAt: DateTime.now(),
+      posterName: posterName,
     );
+
+    print('Blog created: ${blog.toString()}');
 
     await _blogBox.put(blogId, blog.toJson());
     return blog;
@@ -37,5 +40,9 @@ class BlogRepo {
     // Sort blogs by updatedAt in descending order
     blogs.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
     return blogs;
+  }
+
+  Future<void> deleteAllBlogs() async {
+    await _blogBox.clear();
   }
 }

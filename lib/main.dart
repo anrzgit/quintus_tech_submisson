@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quintus_tech_assignment/core/common/constants.dart';
 import 'package:quintus_tech_assignment/core/common/widgets/loader.dart';
 import 'package:quintus_tech_assignment/core/theme/theme.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -14,9 +15,9 @@ import 'package:quintus_tech_assignment/features/blog/view/blog_page_screen.dart
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
-  await Hive.openBox('users_box');
-  await Hive.openBox('session_box');
-  await Hive.openBox('blog_box');
+  await Hive.openBox(Constants.usersBox);
+  await Hive.openBox(Constants.sessionBox);
+  await Hive.openBox(Constants.blogBox);
   runApp(
     MultiBlocProvider(
       providers: [
