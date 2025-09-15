@@ -61,6 +61,14 @@ class _BlogPageScreenState extends State<BlogPageScreen> {
             return const Loader();
           }
           if (state is BlogDisplaySuccess) {
+            if (state.blogs.isEmpty) {
+              return Center(
+                child: Text(
+                  'hello ${user?.name ?? 'User is null'}, click + to add some notes ',
+                  style: TextStyle(color: Colors.red[400]),
+                ),
+              );
+            }
             return ListView.builder(
               itemCount: state.blogs.length,
               itemBuilder: (context, index) {
@@ -72,7 +80,7 @@ class _BlogPageScreenState extends State<BlogPageScreen> {
 
           return Center(
             child: Text(
-              'hello ${user?.name ?? 'User Not Found'}',
+              'hello ${user?.name ?? 'User is null'}, click + to add some notes ',
               style: TextStyle(color: Colors.red[400]),
             ),
           );

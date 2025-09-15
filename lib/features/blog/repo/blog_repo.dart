@@ -45,4 +45,8 @@ class BlogRepo {
   Future<void> deleteAllBlogs() async {
     await _blogBox.clear();
   }
+
+  Future<void> deleteBlog(String blogId) async {
+    await _blogBox.delete(blogId);
+  }
 }

@@ -20,4 +20,9 @@ final class BlogUploadEvent extends BlogEvent {
 
 final class FetchAllBlogsEvent extends BlogEvent {}
 
+final class DeleteBlogEvent extends BlogEvent {
+  final String blogId;
+  DeleteBlogEvent({required this.blogId});
+}
+
 final class DeleteAllBlogsEvent extends BlogEvent {}

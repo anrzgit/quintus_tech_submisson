@@ -16,6 +16,7 @@ class BlogBloc extends Bloc<BlogEvent, BlogState> {
     on<BlogUploadEvent>(_uploadBlogRequested);
     on<FetchAllBlogsEvent>(_fetchAllBlogs);
     on<DeleteAllBlogsEvent>(_deleteAllBlogs);
+    on<DeleteBlogEvent>(_deleteBlog);
   }
 
   void _uploadBlogRequested(
@@ -56,6 +57,17 @@ class BlogBloc extends Bloc<BlogEvent, BlogState> {
     try {
       _blogRepo.deleteAllBlogs();
       emit(BlogInitial());
+    } catch (e) {
+      emit(BlogFailure(error: e.toString()));
+    }
+  }
+
+  void _deleteBlog(DeleteBlogEvent event, Emitter<BlogState> emit) async {
+    emit(BlogLoading());
+    try {
+      await _blogRepo.deleteBlog(event.blogId);
+      final blogs = _blogRepo.fetchAllBlogsUpdatedAtDescending();
+      emit(BlogDisplaySuccess(blogs: blogs));
     } catch (e) {
       emit(BlogFailure(error: e.toString()));
     }
