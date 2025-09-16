@@ -63,7 +63,7 @@ class _AddNewBlogPageState extends State<AddNewBlogPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Add New Blog'),
+        title: const Text('Add New Note'),
         actions: [IconButton(onPressed: uploadBlog, icon: Icon(Icons.check))],
       ),
       body: BlocConsumer<BlogBloc, BlogState>(

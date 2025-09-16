@@ -46,7 +46,7 @@ class _BlogPageScreenState extends State<BlogPageScreen> {
     final user = authState is AuthSuccess ? authState.user : null;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Blog Page'),
+        title: const Text('Notes App'),
         actions: [
           IconButton(
             onPressed: () {

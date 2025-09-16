@@ -36,14 +36,14 @@ class BlogViewerPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 5),
                 Text(
-                  ' ${formatdateBydMMMYYYY(blog.updatedAt)} . ${calcReadingTime(blog.content)} min',
+                  '${formatdateBydMMMYYYY(blog.updatedAt)} . ${calcReadingTime(blog.content)} min',
                   style: const TextStyle(
                     fontWeight: FontWeight.w500,
                     color: AppPallete.greyColor,
                     fontSize: 16,
                   ),
                 ),
-                const SizedBox(height: 20),
+                const Divider(),
                 const SizedBox(height: 20),
                 Text(
                   blog.content,

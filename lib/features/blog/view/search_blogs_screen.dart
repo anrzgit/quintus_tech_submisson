@@ -37,7 +37,7 @@ class _SearchBlogsScreenState extends State<SearchBlogsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Search Blogs'),
+        title: const Text('Search Notes'),
         // You can add other actions if needed
       ),
       body: Column(
@@ -75,8 +75,8 @@ class _SearchBlogsScreenState extends State<SearchBlogsScreen> {
                     return Center(
                       child: Text(
                         _searchController.text.isNotEmpty
-                            ? 'No blogs found for "${_searchController.text}"'
-                            : 'Click + to add some notes',
+                            ? 'No  found for "${_searchController.text}"'
+                            : 'Start by searching for a note',
                         style: TextStyle(color: Colors.red[400]),
                       ),
                     );

@@ -48,7 +48,7 @@ class _BlogDrawerState extends State<BlogDrawer> {
           ),
           ListTile(
             leading: const Icon(Icons.delete),
-            title: const Text('Delete All Blogs'),
+            title: const Text('Delete All Notes'),
             onTap: () {
               context.read<BlogBloc>().add(DeleteAllBlogsEvent());
             },
