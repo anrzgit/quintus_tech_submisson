@@ -15,16 +15,21 @@ class SearchBlogsScreen extends StatefulWidget {
 
 class _SearchBlogsScreenState extends State<SearchBlogsScreen> {
   final TextEditingController _searchController = TextEditingController();
+  final FocusNode _searchFocusNode = FocusNode();
 
   @override
   void initState() {
     context.read<SearchBloc>().add(SearchBlogsEvent(query: ''));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _searchFocusNode.requestFocus();
+    });
     super.initState();
   }
 
   @override
   void dispose() {
     _searchController.dispose();
+    _searchFocusNode.dispose();
     super.dispose();
   }
 
@@ -41,6 +46,7 @@ class _SearchBlogsScreenState extends State<SearchBlogsScreen> {
             padding: const EdgeInsets.all(16.0),
             child: TextField(
               controller: _searchController,
+              focusNode: _searchFocusNode,
               decoration: InputDecoration(
                 hintText: 'Search blogs by title...',
                 prefixIcon: Icon(Icons.search),
