@@ -58,7 +58,9 @@ class _BlogPageScreenState extends State<BlogPageScreen> {
       ),
       drawer: BlogDrawer(),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          pushCupertino(context, const AddNewBlogPage());
+        },
         child: const Icon(Icons.add),
       ),
       body: BlocConsumer<BlogBloc, BlogState>(

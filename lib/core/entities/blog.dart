@@ -14,6 +14,6 @@ class Blog {
     required this.content,
     required this.topics,
     required this.updatedAt,
-    this.posterName,
+    required this.posterName,
   });
 }

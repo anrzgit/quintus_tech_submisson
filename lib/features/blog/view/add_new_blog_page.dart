@@ -105,12 +105,19 @@ class _AddNewBlogPageState extends State<AddNewBlogPage> {
                                   },
 
                                   child: Chip(
-                                    backgroundColor: selectedTopics.contains(e)
-                                        ? AppPallete.gradient1
-                                        : AppPallete.backgroundColor,
                                     label: Text(e),
-                                    side: BorderSide(
-                                      color: AppPallete.borderColor,
+                                    backgroundColor: selectedTopics.contains(e)
+                                        ? Theme.of(
+                                            context,
+                                          ).colorScheme.primary.withOpacity(0.6)
+                                        : null,
+                                    side: selectedTopics.contains(e)
+                                        ? BorderSide.none
+                                        : Theme.of(context).chipTheme.side,
+                                    labelStyle: TextStyle(
+                                      color: selectedTopics.contains(e)
+                                          ? Colors.white
+                                          : null,
                                     ),
                                   ),
                                 ),
