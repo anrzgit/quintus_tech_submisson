@@ -39,3 +39,8 @@ class UpdateFavoriteBlogsEvent extends AuthEvent {
     required this.favoriteBlogs,
   });
 }
+
+class RemoveBlogFromAllFavoritesEvent extends AuthEvent {
+  final String blogId;
+  RemoveBlogFromAllFavoritesEvent({required this.blogId});
+}

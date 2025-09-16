@@ -20,7 +20,12 @@ class BlogCard extends StatefulWidget {
 
 class _BlogCardState extends State<BlogCard> {
   void _deleteBlog() {
+    context.read<AuthBloc>().add(
+      RemoveBlogFromAllFavoritesEvent(blogId: widget.blog.id),
+    );
     context.read<BlogBloc>().add(DeleteBlogEvent(blogId: widget.blog.id));
+
+    showSnackBar(context, 'Blog deleted successfully');
   }
 
   void _toggleFavorite(Blog blog, User user) {

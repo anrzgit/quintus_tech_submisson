@@ -18,6 +18,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthSignOutEvent>(_onSignOutRequested);
     on<DeleteAllUsersEvent>(_deleteAllUsersEvent);
     on<UpdateFavoriteBlogsEvent>(_updateFavoriteBlogsEvent);
+    on<RemoveBlogFromAllFavoritesEvent>(_removeBlogFromAllFavoritesEvent);
   }
 
   void _onAuthStatusChecked(AuthStatusChecked event, Emitter<AuthState> emit) {
@@ -122,6 +123,22 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(AuthSuccess(user: updatedUser));
       } else {
         emit(AuthFailure(error: 'User not found or email mismatch.'));
+      }
+    } catch (e) {
+      emit(AuthFailure(error: e.toString()));
+    }
+  }
+
+  void _removeBlogFromAllFavoritesEvent(
+    RemoveBlogFromAllFavoritesEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(AuthLoading());
+    try {
+      await _authRepository.removeBlogFromAllFavorites(event.blogId);
+      final currentUser = _authRepository.getAuthenticatedUser();
+      if (state is AuthSuccess && currentUser != null) {
+        emit(AuthSuccess(user: currentUser));
       }
     } catch (e) {
       emit(AuthFailure(error: e.toString()));

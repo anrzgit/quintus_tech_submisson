@@ -81,4 +81,28 @@ class AuthRepository {
       throw Exception('User not found. Cannot update non-existing user.');
     }
   }
+
+  Future<void> removeBlogFromAllFavorites(String blogId) async {
+    final userKeys = _usersBox.keys;
+
+    for (final key in userKeys) {
+      final userData = Map<String, dynamic>.from(_usersBox.get(key));
+      final user = UserModel.fromJson(userData);
+
+      if (user.favoriteBlogs?.contains(blogId) == true) {
+        final updatedFavorites = List<String>.from(user.favoriteBlogs!)
+          ..remove(blogId);
+
+        final updatedUser = UserModel(
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          password: user.password,
+          favoriteBlogs: updatedFavorites,
+        );
+
+        await _usersBox.put(user.email, updatedUser.toJson());
+      }
+    }
+  }
 }
