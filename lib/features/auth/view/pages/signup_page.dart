@@ -23,6 +23,22 @@ class _SignupPageState extends State<SignupPage> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
+  void _signUpUser() {
+    if (_passwordController.text.length < 6) {
+      showSnackBar(context, 'Password must be at least 6 characters long');
+      return;
+    }
+    if (_formkey.currentState!.validate()) {
+      BlocProvider.of<AuthBloc>(context).add(
+        AuthSignUpEvent(
+          name: _nameController.text,
+          email: _emailController.text,
+          password: _passwordController.text,
+        ),
+      );
+    }
+  }
+
   @override
   void dispose() {
     _nameController.dispose();
@@ -75,15 +91,7 @@ class _SignupPageState extends State<SignupPage> {
                   AuthGradientButton(
                     text: "Sign Up",
                     onPressed: () {
-                      if (_formkey.currentState?.validate() ?? false) {
-                        context.read<AuthBloc>().add(
-                          AuthSignUpEvent(
-                            name: _nameController.text,
-                            email: _emailController.text,
-                            password: _passwordController.text,
-                          ),
-                        );
-                      }
+                      _signUpUser();
                     },
                   ),
                   const SizedBox(height: 50),
