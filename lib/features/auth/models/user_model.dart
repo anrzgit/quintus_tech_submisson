@@ -6,6 +6,7 @@ class UserModel extends User {
     required super.name,
     required super.email,
     required super.password,
+    required super.favoriteBlogs,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -14,14 +15,21 @@ class UserModel extends User {
       name: json['name'] ?? 'name not found',
       email: json['email'] ?? 'email not found',
       password: json['password'] ?? 'password not found',
+      favoriteBlogs: List<String>.from(json['favoriteBlogs'] ?? []),
     );
   }
   Map<String, dynamic> toJson() {
-    return {'id': id, 'name': name, 'email': email, 'password': password};
+    return {
+      'id': id,
+      'name': name,
+      'email': email,
+      'password': password,
+      'favoriteBlogs': favoriteBlogs,
+    };
   }
 
   @override
   String toString() {
-    return 'UserModel(id: $id, name: $name, email: $email, password: $password)';
+    return 'UserModel(id: $id, name: $name, email: $email, password: $password, favoriteBlogs: $favoriteBlogs)';
   }
 }

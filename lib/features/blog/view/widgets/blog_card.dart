@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quintus_tech_assignment/core/entities/blog.dart';
+import 'package:quintus_tech_assignment/core/entities/user.dart';
 import 'package:quintus_tech_assignment/core/utils/calculate_reading_time.dart';
 import 'package:quintus_tech_assignment/core/utils/push_page.dart';
+import 'package:quintus_tech_assignment/core/utils/show_snackbar.dart';
+import 'package:quintus_tech_assignment/features/auth/bloc/auth_bloc.dart';
 import 'package:quintus_tech_assignment/features/blog/bloc/blog_bloc.dart';
 import 'package:quintus_tech_assignment/features/blog/view/blog_viewer.dart';
 
@@ -17,8 +20,27 @@ class BlogCard extends StatefulWidget {
 
 class _BlogCardState extends State<BlogCard> {
   void _deleteBlog() {
-    print('deleting blog ${widget.blog.id}');
     context.read<BlogBloc>().add(DeleteBlogEvent(blogId: widget.blog.id));
+  }
+
+  void _toggleFavorite(Blog blog, User user) {
+    final updatedFavorites = List<String>.from(user.favoriteBlogs ?? []);
+
+    if (updatedFavorites.contains(blog.id)) {
+      updatedFavorites.remove(blog.id);
+      showSnackBar(context, 'Blog removed from favorites');
+    } else {
+      updatedFavorites.add(blog.id);
+      showSnackBar(context, 'Blog added to favorites');
+    }
+
+    context.read<AuthBloc>().add(
+      UpdateFavoriteBlogsEvent(
+        userEmail: user.email,
+        favoriteBlogs: updatedFavorites,
+      ),
+    );
+    print('Updated favorites: $updatedFavorites');
   }
 
   @override
@@ -62,18 +84,38 @@ class _BlogCardState extends State<BlogCard> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 30),
-                Row(
+              ],
+            ),
+            const SizedBox(height: 10),
+            // Use BlocBuilder to listen for AuthState changes
+            BlocBuilder<AuthBloc, AuthState>(
+              builder: (context, state) {
+                User? user;
+                if (state is AuthSuccess) {
+                  user = state.user;
+                }
+
+                return Row(
                   children: [
                     Text('${calcReadingTime(widget.blog.content)} min'),
                     const Spacer(),
+                    // Favorite button logic
+                    if (user != null)
+                      IconButton(
+                        onPressed: () => _toggleFavorite(widget.blog, user!),
+                        icon:
+                            user.favoriteBlogs?.contains(widget.blog.id) == true
+                            ? const Icon(Icons.favorite, color: Colors.red)
+                            : const Icon(Icons.favorite_border),
+                      ),
+                    // Delete button
                     IconButton(
                       onPressed: _deleteBlog,
                       icon: const Icon(Icons.delete, color: Colors.red),
                     ),
                   ],
-                ),
-              ],
+                );
+              },
             ),
           ],
         ),

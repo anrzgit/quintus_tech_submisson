@@ -21,11 +21,13 @@ class AuthRepository {
     }
 
     final id = Uuid().v4();
+    final List<String> favoriteBlogs = [];
     final user = UserModel(
       id: id,
       name: name,
       email: email,
       password: password,
+      favoriteBlogs: favoriteBlogs,
     );
 
     await _usersBox.put(email, user.toJson());
@@ -70,5 +72,13 @@ class AuthRepository {
   Future<void> deleteAllUsers() async {
     await _usersBox.clear();
     await _sessionBox.clear();
+  }
+
+  Future<void> updateUser(UserModel user) async {
+    if (_usersBox.containsKey(user.email)) {
+      await _usersBox.put(user.email, user.toJson());
+    } else {
+      throw Exception('User not found. Cannot update non-existing user.');
+    }
   }
 }

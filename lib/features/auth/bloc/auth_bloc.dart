@@ -16,6 +16,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthSignUpEvent>(_onSignUpRequested);
     on<AuthSignInEvent>(_onSignInRequested);
     on<AuthSignOutEvent>(_onSignOutRequested);
+    on<DeleteAllUsersEvent>(_deleteAllUsersEvent);
+    on<UpdateFavoriteBlogsEvent>(_updateFavoriteBlogsEvent);
   }
 
   void _onAuthStatusChecked(AuthStatusChecked event, Emitter<AuthState> emit) {
@@ -88,7 +90,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  void addDeleteAllUsersEvent(
+  void _deleteAllUsersEvent(
     DeleteAllUsersEvent event,
     Emitter<AuthState> emit,
   ) async {
@@ -96,6 +98,31 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     try {
       await _authRepository.deleteAllUsers();
       emit(AuthUnauthenticated());
+    } catch (e) {
+      emit(AuthFailure(error: e.toString()));
+    }
+  }
+
+  void _updateFavoriteBlogsEvent(
+    UpdateFavoriteBlogsEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(AuthLoading());
+    try {
+      final user = _authRepository.getAuthenticatedUser();
+      if (user != null && user.email == event.userEmail) {
+        final updatedUser = UserModel(
+          id: user.id,
+          name: user.name,
+          email: user.email,
+          password: user.password,
+          favoriteBlogs: event.favoriteBlogs,
+        );
+        await _authRepository.updateUser(updatedUser);
+        emit(AuthSuccess(user: updatedUser));
+      } else {
+        emit(AuthFailure(error: 'User not found or email mismatch.'));
+      }
     } catch (e) {
       emit(AuthFailure(error: e.toString()));
     }

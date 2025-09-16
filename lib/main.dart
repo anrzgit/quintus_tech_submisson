@@ -51,7 +51,9 @@ class MyApp extends StatelessWidget {
         },
         builder: (context, state) {
           if (state is AuthSuccess) {
-            return const BlogPageScreen();
+            final user = state.user;
+            print('Logged in user: $user');
+            return BlogPageScreen();
           }
           if (state is AuthUnauthenticated || state is AuthFailure) {
             return const LogInPage();

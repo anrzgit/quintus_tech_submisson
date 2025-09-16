@@ -29,3 +29,13 @@ class AuthSignOutEvent extends AuthEvent {}
 class AuthStatusChecked extends AuthEvent {}
 
 class DeleteAllUsersEvent extends AuthEvent {}
+
+class UpdateFavoriteBlogsEvent extends AuthEvent {
+  final String userEmail;
+  final List<String> favoriteBlogs;
+
+  UpdateFavoriteBlogsEvent({
+    required this.userEmail,
+    required this.favoriteBlogs,
+  });
+}
