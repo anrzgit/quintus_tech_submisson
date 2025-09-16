@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quintus_tech_assignment/core/common/constants.dart';
 import 'package:quintus_tech_assignment/core/theme/app_pallete.dart';
 import 'package:quintus_tech_assignment/core/utils/push_page.dart';
 import 'package:quintus_tech_assignment/features/auth/bloc/auth_bloc.dart';
@@ -50,13 +49,6 @@ class _BlogDrawerState extends State<BlogDrawer> {
             title: const Text('Delete All Blogs'),
             onTap: () {
               context.read<BlogBloc>().add(DeleteAllBlogsEvent());
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.delete),
-            title: const Text('Delete All Users'),
-            onTap: () {
-              context.read<AuthBloc>().add(DeleteAllUsersEvent());
             },
           ),
         ],

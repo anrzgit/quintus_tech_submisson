@@ -133,7 +133,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     RemoveBlogFromAllFavoritesEvent event,
     Emitter<AuthState> emit,
   ) async {
-    emit(AuthLoading());
+    // emit(AuthLoading());
     try {
       await _authRepository.removeBlogFromAllFavorites(event.blogId);
       final currentUser = _authRepository.getAuthenticatedUser();
