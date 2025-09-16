@@ -78,4 +78,22 @@ class BlogRepo {
 
     await _blogBox.put(id, updatedBlog.toJson());
   }
+
+  List<BlogModel> searchBlogs({required String query}) {
+    if (query.isEmpty) {
+      return [];
+    }
+    final allBlogs = _blogBox.values
+        .map((e) => BlogModel.fromJson(Map<String, dynamic>.from(e)))
+        .toList();
+
+    final filteredBlogs = allBlogs.where((blog) {
+      return blog.title.toLowerCase().contains(query.toLowerCase());
+    }).toList();
+
+    // sort by date
+    filteredBlogs.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+
+    return filteredBlogs;
+  }
 }

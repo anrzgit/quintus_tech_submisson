@@ -40,3 +40,8 @@ final class EditBlogEvent extends BlogEvent {
     required this.topics,
   });
 }
+
+final class SearchBlogsEvent extends BlogEvent {
+  final String query;
+  SearchBlogsEvent({required this.query});
+}

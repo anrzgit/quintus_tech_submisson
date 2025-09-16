@@ -6,7 +6,10 @@ import 'package:quintus_tech_assignment/core/utils/push_page.dart';
 import 'package:quintus_tech_assignment/core/utils/show_snackbar.dart';
 import 'package:quintus_tech_assignment/features/auth/bloc/auth_bloc.dart';
 import 'package:quintus_tech_assignment/features/blog/bloc/blog_bloc.dart';
+import 'package:quintus_tech_assignment/features/blog/repo/blog_repo.dart';
+import 'package:quintus_tech_assignment/features/blog/search/bloc/search_bloc.dart';
 import 'package:quintus_tech_assignment/features/blog/view/add_new_blog_page.dart';
+import 'package:quintus_tech_assignment/features/blog/view/search_blogs_screen.dart';
 import 'package:quintus_tech_assignment/features/blog/view/widgets/blog_card.dart';
 import 'package:quintus_tech_assignment/features/blog/view/widgets/blog_drawer.dart';
 
@@ -18,23 +21,23 @@ class BlogPageScreen extends StatefulWidget {
 }
 
 class _BlogPageScreenState extends State<BlogPageScreen> {
+  void _navigateToSearch() {
+    // Get the single BlogRepo instance provided in main.dart
+    final blogRepo = context.read<BlogRepo>();
+
+    pushCupertino(
+      context,
+      BlocProvider(
+        create: (_) => SearchBloc(blogRepo: blogRepo),
+        child: const SearchBlogsScreen(),
+      ),
+    );
+  }
+
   @override
   void initState() {
     context.read<BlogBloc>().add(FetchAllBlogsEvent());
     super.initState();
-  }
-
-  Color gradientColor(int index) {
-    switch (index) {
-      case 1:
-        return AppPallete.gradient1;
-
-      case 2:
-        return AppPallete.gradient2;
-
-      default:
-        return AppPallete.gradient3;
-    }
   }
 
   @override
@@ -42,12 +45,20 @@ class _BlogPageScreenState extends State<BlogPageScreen> {
     final authState = context.read<AuthBloc>().state;
     final user = authState is AuthSuccess ? authState.user : null;
     return Scaffold(
-      appBar: AppBar(title: const Text('Blog Page'), actions: []),
+      appBar: AppBar(
+        title: const Text('Blog Page'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              _navigateToSearch();
+            },
+            icon: const Icon(Icons.search),
+          ),
+        ],
+      ),
       drawer: BlogDrawer(),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          pushCupertino(context, AddNewBlogPage());
-        },
+        onPressed: () {},
         child: const Icon(Icons.add),
       ),
       body: BlocConsumer<BlogBloc, BlogState>(
@@ -73,7 +84,10 @@ class _BlogPageScreenState extends State<BlogPageScreen> {
               itemCount: state.blogs.length,
               itemBuilder: (context, index) {
                 final blog = state.blogs[index];
-                return BlogCard(blog: blog, color: gradientColor(index));
+                return BlogCard(
+                  blog: blog,
+                  color: AppPallete().gradientColor(index),
+                );
               },
             );
           }

@@ -10,4 +10,17 @@ class AppPallete {
   static const Color greyColor = Colors.grey;
   static const Color errorColor = Colors.redAccent;
   static const Color transparentColor = Colors.transparent;
+
+  Color gradientColor(int index) {
+    switch (index) {
+      case 1:
+        return AppPallete.gradient1;
+
+      case 2:
+        return AppPallete.gradient2;
+
+      default:
+        return AppPallete.gradient3;
+    }
+  }
 }

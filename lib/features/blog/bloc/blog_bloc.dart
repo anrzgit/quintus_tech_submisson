@@ -18,6 +18,7 @@ class BlogBloc extends Bloc<BlogEvent, BlogState> {
     on<DeleteAllBlogsEvent>(_deleteAllBlogs);
     on<DeleteBlogEvent>(_deleteBlog);
     on<EditBlogEvent>(_editBlog);
+    on<SearchBlogsEvent>(_onSearchBlogs);
   }
 
   void _uploadBlogRequested(
@@ -85,6 +86,16 @@ class BlogBloc extends Bloc<BlogEvent, BlogState> {
       );
       // You can re-use BlogUploadSuccess as the outcome is that a blog has been successfully saved
       emit(BlogUploadSuccess());
+    } catch (e) {
+      emit(BlogFailure(error: e.toString()));
+    }
+  }
+
+  void _onSearchBlogs(SearchBlogsEvent event, Emitter<BlogState> emit) {
+    emit(BlogLoading()); // Show a loader while searching
+    try {
+      final filteredBlogs = _blogRepo.searchBlogs(query: event.query);
+      emit(BlogDisplaySuccess(blogs: filteredBlogs));
     } catch (e) {
       emit(BlogFailure(error: e.toString()));
     }

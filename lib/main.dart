@@ -11,6 +11,7 @@ import 'package:quintus_tech_assignment/features/auth/repo/auth_repo.dart';
 import 'package:quintus_tech_assignment/features/auth/view/pages/login_page.dart';
 import 'package:quintus_tech_assignment/features/blog/bloc/blog_bloc.dart';
 import 'package:quintus_tech_assignment/features/blog/repo/blog_repo.dart';
+import 'package:quintus_tech_assignment/features/blog/search/bloc/search_bloc.dart';
 import 'package:quintus_tech_assignment/features/blog/view/blog_page_screen.dart';
 
 Future<void> main() async {
@@ -19,17 +20,26 @@ Future<void> main() async {
   await Hive.openBox(Constants.usersBox);
   await Hive.openBox(Constants.sessionBox);
   await Hive.openBox(Constants.blogBox);
+  // main.dart (Corrected)
   runApp(
-    MultiBlocProvider(
+    MultiRepositoryProvider(
       providers: [
-        BlocProvider(
-          create: (context) =>
-              AuthBloc(authRepository: AuthRepository())
-                ..add(AuthStatusChecked()),
-        ),
-        BlocProvider(create: (context) => BlogBloc(blogRepo: BlogRepo())),
+        RepositoryProvider(create: (context) => AuthRepository()),
+        RepositoryProvider(create: (context) => BlogRepo()),
       ],
-      child: MyApp(),
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (context) =>
+                AuthBloc(authRepository: context.read<AuthRepository>())
+                  ..add(AuthStatusChecked()),
+          ),
+          BlocProvider(
+            create: (context) => BlogBloc(blogRepo: context.read<BlogRepo>()),
+          ),
+        ],
+        child: const MyApp(),
+      ),
     ),
   );
 }
