@@ -8,6 +8,7 @@ import 'package:quintus_tech_assignment/core/utils/show_snackbar.dart';
 import 'package:quintus_tech_assignment/features/auth/bloc/auth_bloc.dart';
 import 'package:quintus_tech_assignment/features/blog/bloc/blog_bloc.dart';
 import 'package:quintus_tech_assignment/features/blog/view/blog_viewer.dart';
+import 'package:quintus_tech_assignment/features/blog/view/edit_blog.dart';
 
 class BlogCard extends StatefulWidget {
   final Blog blog;
@@ -46,6 +47,10 @@ class _BlogCardState extends State<BlogCard> {
       ),
     );
     print('Updated favorites: $updatedFavorites');
+  }
+
+  void navigateToEditBlogScreen(Blog blog) {
+    pushCupertino(context, EditBlogScreen(blog: blog));
   }
 
   @override
@@ -104,7 +109,10 @@ class _BlogCardState extends State<BlogCard> {
                   children: [
                     Text('${calcReadingTime(widget.blog.content)} min'),
                     const Spacer(),
-                    // Favorite button logic
+                    IconButton(
+                      onPressed: () => navigateToEditBlogScreen(widget.blog),
+                      icon: const Icon(Icons.edit),
+                    ),
                     if (user != null)
                       IconButton(
                         onPressed: () => _toggleFavorite(widget.blog, user!),

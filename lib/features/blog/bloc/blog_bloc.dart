@@ -17,6 +17,7 @@ class BlogBloc extends Bloc<BlogEvent, BlogState> {
     on<FetchAllBlogsEvent>(_fetchAllBlogs);
     on<DeleteAllBlogsEvent>(_deleteAllBlogs);
     on<DeleteBlogEvent>(_deleteBlog);
+    on<EditBlogEvent>(_editBlog);
   }
 
   void _uploadBlogRequested(
@@ -68,6 +69,22 @@ class BlogBloc extends Bloc<BlogEvent, BlogState> {
       await _blogRepo.deleteBlog(event.blogId);
       final blogs = _blogRepo.fetchAllBlogsUpdatedAtDescending();
       emit(BlogDisplaySuccess(blogs: blogs));
+    } catch (e) {
+      emit(BlogFailure(error: e.toString()));
+    }
+  }
+
+  void _editBlog(EditBlogEvent event, Emitter<BlogState> emit) async {
+    emit(BlogLoading());
+    try {
+      await _blogRepo.editBlog(
+        id: event.id,
+        title: event.title,
+        content: event.content,
+        topics: event.topics,
+      );
+      // You can re-use BlogUploadSuccess as the outcome is that a blog has been successfully saved
+      emit(BlogUploadSuccess());
     } catch (e) {
       emit(BlogFailure(error: e.toString()));
     }

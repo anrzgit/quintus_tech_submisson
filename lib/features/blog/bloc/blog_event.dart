@@ -26,3 +26,17 @@ final class DeleteBlogEvent extends BlogEvent {
 }
 
 final class DeleteAllBlogsEvent extends BlogEvent {}
+
+final class EditBlogEvent extends BlogEvent {
+  final String id;
+  final String title;
+  final String content;
+  final List<String> topics;
+
+  EditBlogEvent({
+    required this.id,
+    required this.title,
+    required this.content,
+    required this.topics,
+  });
+}

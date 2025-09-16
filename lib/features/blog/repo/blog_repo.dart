@@ -49,4 +49,33 @@ class BlogRepo {
   Future<void> deleteBlog(String blogId) async {
     await _blogBox.delete(blogId);
   }
+
+  Future<void> editBlog({
+    required String id,
+    required String title,
+    required String content,
+    required List<String> topics,
+  }) async {
+    final existingBlogData = _blogBox.get(id);
+
+    if (existingBlogData == null) {
+      throw Exception('Blog not found and cannot be edited.');
+    }
+
+    final existingBlog = BlogModel.fromJson(
+      Map<String, dynamic>.from(existingBlogData),
+    );
+
+    final updatedBlog = BlogModel(
+      id: id,
+      posterId: existingBlog.posterId,
+      posterName: existingBlog.posterName,
+      title: title,
+      content: content,
+      topics: topics,
+      updatedAt: DateTime.now(), // Set a new update timestamp
+    );
+
+    await _blogBox.put(id, updatedBlog.toJson());
+  }
 }
