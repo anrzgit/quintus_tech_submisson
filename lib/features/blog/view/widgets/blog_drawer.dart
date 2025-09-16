@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quintus_tech_assignment/core/theme/app_pallete.dart';
+import 'package:quintus_tech_assignment/core/theme/cubit/theme_cubit.dart';
+import 'package:quintus_tech_assignment/core/theme/theme.dart';
 import 'package:quintus_tech_assignment/core/utils/push_page.dart';
 import 'package:quintus_tech_assignment/features/auth/bloc/auth_bloc.dart';
 import 'package:quintus_tech_assignment/features/auth/view/pages/login_page.dart';
@@ -49,6 +51,18 @@ class _BlogDrawerState extends State<BlogDrawer> {
             title: const Text('Delete All Blogs'),
             onTap: () {
               context.read<BlogBloc>().add(DeleteAllBlogsEvent());
+            },
+          ),
+          const Divider(),
+          ListTile(
+            leading: Icon(
+              context.watch<ThemeCubit>().state == AppTheme.darkThemeMode
+                  ? Icons.light_mode
+                  : Icons.dark_mode,
+            ),
+            title: const Text('Toggle Theme'),
+            onTap: () {
+              context.read<ThemeCubit>().toggleTheme();
             },
           ),
         ],

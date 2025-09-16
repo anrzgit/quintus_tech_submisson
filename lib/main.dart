@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quintus_tech_assignment/core/common/constants.dart';
 import 'package:quintus_tech_assignment/core/common/widgets/loader.dart';
+import 'package:quintus_tech_assignment/core/theme/cubit/theme_cubit.dart';
 import 'package:quintus_tech_assignment/core/theme/theme.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:quintus_tech_assignment/core/utils/push_page.dart';
@@ -37,6 +38,7 @@ Future<void> main() async {
           BlocProvider(
             create: (context) => BlogBloc(blogRepo: context.read<BlogRepo>()),
           ),
+          BlocProvider(create: (context) => ThemeCubit()),
         ],
         child: const MyApp(),
       ),
@@ -49,29 +51,33 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Quintus Tech Assignment',
-      theme: AppTheme.darkThemeMode,
-      home: BlocConsumer<AuthBloc, AuthState>(
-        listener: (context, state) {
-          if (state is AuthFailure) {
-            showSnackBar(context, state.error);
-          }
-        },
-        builder: (context, state) {
-          if (state is AuthSuccess) {
-            final user = state.user;
-            print('Logged in user: $user');
-            return BlogPageScreen();
-          }
-          if (state is AuthUnauthenticated || state is AuthFailure) {
-            return const LogInPage();
-          }
-          // This covers AuthInitial and AuthLoading states.
-          return const Scaffold(body: Center(child: Loader()));
-        },
-      ),
+    return BlocBuilder<ThemeCubit, ThemeData>(
+      builder: (context, themeState) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Quintus Tech Assignment',
+          theme: themeState,
+          home: BlocConsumer<AuthBloc, AuthState>(
+            listener: (context, state) {
+              if (state is AuthFailure) {
+                showSnackBar(context, state.error);
+              }
+            },
+            builder: (context, state) {
+              if (state is AuthSuccess) {
+                final user = state.user;
+                print('Logged in user: $user');
+                return BlogPageScreen();
+              }
+              if (state is AuthUnauthenticated || state is AuthFailure) {
+                return const LogInPage();
+              }
+              // This covers AuthInitial and AuthLoading states.
+              return const Scaffold(body: Center(child: Loader()));
+            },
+          ),
+        );
+      },
     );
   }
 }
