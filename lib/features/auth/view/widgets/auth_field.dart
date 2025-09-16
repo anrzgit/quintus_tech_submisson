@@ -17,7 +17,7 @@ class AuthField extends StatelessWidget {
       obscureText: isPassword,
       controller: textController,
       decoration: InputDecoration(hint: Text(hintText ?? 'Enter text')),
-      style: const TextStyle(color: Colors.white),
+
       cursorColor: Colors.white,
       keyboardType: TextInputType.text,
       textInputAction: TextInputAction.next,

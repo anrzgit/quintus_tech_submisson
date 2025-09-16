@@ -98,8 +98,9 @@ class _SignupPageState extends State<SignupPage> {
                     child: RichText(
                       text: TextSpan(
                         text: 'Already have an account ?   ',
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(color: Colors.white, fontSize: 16),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.titleMedium?.copyWith(fontSize: 16),
                         children: [
                           TextSpan(
                             text: 'Login',
