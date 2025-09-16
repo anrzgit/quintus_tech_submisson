@@ -96,4 +96,19 @@ class BlogRepo {
 
     return filteredBlogs;
   }
+
+  Future<List<BlogModel>> fetchBlogsByIds(List<String> ids) async {
+    await Future.delayed(const Duration(seconds: 1));
+    final blogs = <BlogModel>[];
+    for (final id in ids) {
+      // Use the efficient .get() method for each ID
+      final blogData = _blogBox.get(id);
+      if (blogData != null) {
+        blogs.add(BlogModel.fromJson(Map<String, dynamic>.from(blogData)));
+      }
+    }
+    // Sort the results by date for consistent ordering
+    blogs.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    return blogs;
+  }
 }

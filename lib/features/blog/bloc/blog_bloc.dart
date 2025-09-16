@@ -19,6 +19,7 @@ class BlogBloc extends Bloc<BlogEvent, BlogState> {
     on<DeleteBlogEvent>(_deleteBlog);
     on<EditBlogEvent>(_editBlog);
     on<SearchBlogsEvent>(_onSearchBlogs);
+    on<FetchFavoriteBlogsEvent>(_onFetchFavoriteBlogs);
   }
 
   void _uploadBlogRequested(
@@ -96,6 +97,25 @@ class BlogBloc extends Bloc<BlogEvent, BlogState> {
     try {
       final filteredBlogs = _blogRepo.searchBlogs(query: event.query);
       emit(BlogDisplaySuccess(blogs: filteredBlogs));
+    } catch (e) {
+      emit(BlogFailure(error: e.toString()));
+    }
+  }
+
+  void _onFetchFavoriteBlogs(
+    FetchFavoriteBlogsEvent event,
+    Emitter<BlogState> emit,
+  ) async {
+    emit(BlogLoading());
+    try {
+      // If the list of IDs is empty, emit a success state with an empty list
+      if (event.blogIds.isEmpty) {
+        emit(FavoriteBlogsDisplaySuccess(blogs: []));
+        return;
+      }
+
+      final blogs = await _blogRepo.fetchBlogsByIds(event.blogIds);
+      emit(FavoriteBlogsDisplaySuccess(blogs: blogs));
     } catch (e) {
       emit(BlogFailure(error: e.toString()));
     }

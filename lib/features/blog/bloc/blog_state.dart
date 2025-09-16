@@ -17,3 +17,8 @@ final class BlogDisplaySuccess extends BlogState {
   final List<Blog> blogs;
   BlogDisplaySuccess({required this.blogs});
 }
+
+final class FavoriteBlogsDisplaySuccess extends BlogState {
+  final List<Blog> blogs;
+  FavoriteBlogsDisplaySuccess({required this.blogs});
+}

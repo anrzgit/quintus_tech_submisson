@@ -45,3 +45,8 @@ final class SearchBlogsEvent extends BlogEvent {
   final String query;
   SearchBlogsEvent({required this.query});
 }
+
+final class FetchFavoriteBlogsEvent extends BlogEvent {
+  final List<String> blogIds;
+  FetchFavoriteBlogsEvent({required this.blogIds});
+}

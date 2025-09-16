@@ -21,7 +21,7 @@ Future<void> main() async {
   await Hive.openBox(Constants.usersBox);
   await Hive.openBox(Constants.sessionBox);
   await Hive.openBox(Constants.blogBox);
-  // main.dart (Corrected)
+  await Hive.openBox(Constants.settingsBox);
   runApp(
     MultiRepositoryProvider(
       providers: [

@@ -12,6 +12,7 @@ import 'package:quintus_tech_assignment/features/blog/view/add_new_blog_page.dar
 import 'package:quintus_tech_assignment/features/blog/view/search_blogs_screen.dart';
 import 'package:quintus_tech_assignment/features/blog/view/widgets/blog_card.dart';
 import 'package:quintus_tech_assignment/features/blog/view/widgets/blog_drawer.dart';
+import 'package:quintus_tech_assignment/features/blog/view/widgets/fav_blogs_list.dart';
 
 class BlogPageScreen extends StatefulWidget {
   const BlogPageScreen({super.key});
@@ -82,15 +83,23 @@ class _BlogPageScreenState extends State<BlogPageScreen> {
                 ),
               );
             }
-            return ListView.builder(
-              itemCount: state.blogs.length,
-              itemBuilder: (context, index) {
-                final blog = state.blogs[index];
-                return BlogCard(
-                  blog: blog,
-                  color: AppPallete().gradientColor(index),
-                );
-              },
+            return Column(
+              children: [
+                // const FavBlogsList(),
+                // const Divider(thickness: 2),
+                Expanded(
+                  child: ListView.builder(
+                    itemCount: state.blogs.length,
+                    itemBuilder: (context, index) {
+                      final blog = state.blogs[index];
+                      return BlogCard(
+                        blog: blog,
+                        color: AppPallete().gradientColor(index),
+                      );
+                    },
+                  ),
+                ),
+              ],
             );
           }
 
